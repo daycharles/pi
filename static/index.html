@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GateWise</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">GateWise</div>
+      <div class="topbar-right">
+        <span id="status" class="pill">offline</span>
+        <button id="logout" class="btn btn-ghost hidden" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="loginView" class="card">
+        <h1>Admin Login</h1>
+        <p class="muted">Local-only by default. Keep this on your gym network.</p>
+        <form id="loginForm">
+          <label>
+            Password
+            <input id="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="btn" type="submit">Log in</button>
+          <div id="loginError" class="error hidden"></div>
+        </form>
+      </section>
+
+      <section id="mainView" class="hidden">
+        <div class="grid">
+          <div class="card">
+            <h2>Doors</h2>
+            <div id="doors"></div>
+          </div>
+
+          <div class="card">
+            <h2>Settings</h2>
+            <form id="settingsForm" class="stack">
+              <label>
+                Max cache age (days)
+                <input id="maxCacheAgeDays" type="number" min="1" max="365" required />
+              </label>
+              <label>
+                Stale cache mode
+                <select id="staleMode">
+                  <option value="warn_only">Warn only</option>
+                  <option value="admins_only">Admins only when stale</option>
+                </select>
+              </label>
+              <label>
+                Default unlock duration (ms)
+                <input id="defaultUnlockMs" type="number" min="250" max="60000" required />
+              </label>
+              <button class="btn" type="submit">Save settings</button>
+              <div id="settingsSaved" class="ok hidden">Saved.</div>
+              <div id="settingsError" class="error hidden"></div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>Users</h2>
+            <form id="addUserForm" class="stack">
+              <label>
+                UID (hex)
+                <input id="uid" placeholder="AFDA3BC3" pattern="[0-9A-Fa-f]+" required />
+              </label>
+              <label>
+                Name
+                <input id="name" required />
+              </label>
+              <label>
+                Role
+                <select id="role">
+                  <option value="user">User</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </label>
+              <button class="btn" type="submit">Add user</button>
+              <div id="addUserError" class="error hidden"></div>
+            </form>
+            <div class="divider"></div>
+            <div id="users"></div>
+          </div>
+
+          <div class="card">
+            <h2>Recent events</h2>
+            <div id="events"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+
+</html>
